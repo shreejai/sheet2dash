@@ -30,6 +30,7 @@ import { DashboardView } from "../dashboard-view";
 import { FitnessView } from "../fitness-view";
 import { LiveRegion } from "../live-region";
 import { Sharing } from "../sharing";
+import { WallpaperLink } from "../wallpaper-link";
 
 type Props = PageProps<"/dashboard/[sheet]">;
 
@@ -188,6 +189,9 @@ async function SheetSection({ params, searchParams }: Props) {
         </CardContent>
       </Card>
       <Sharing sheetId={sheetId} viewers={viewers} />
+      {connection.kind === "fitness" && (
+        <WallpaperLink sheetId={sheetId} token={connection.wallpaperToken} />
+      )}
       <SheetDetails sheet={sheet} />
       <SheetActions sheetId={sheetId} />
     </section>

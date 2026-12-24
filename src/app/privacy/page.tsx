@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           ‹ Sheet2Dash
         </Link>
         <h1 className="large-title">Privacy</h1>
-        <p className="text-xs text-muted-foreground">Last updated 18 November 2026</p>
+        <p className="text-xs text-muted-foreground">Last updated 24 December 2026</p>
       </div>
 
       <div className="flex flex-col gap-6 rounded-2xl bg-card p-5 sm:p-6">
@@ -61,11 +61,12 @@ export default function PrivacyPage() {
             <li>
               Each dashboard&apos;s layout and the email addresses you choose to share it with.
             </li>
+            <li>The secret part of a workout sheet&apos;s wallpaper link, if you create one.</li>
             <li>A daily count of questions you ask in Ask (not the questions themselves).</li>
           </ul>
           <p>
             The spreadsheet&apos;s contents are not saved to a database. They are read from Google
-            when you open the dashboard and held in a short-lived cache (a few minutes) so the page
+            when you open the dashboard (or its wallpaper link is loaded) and held in a short-lived cache (a few minutes) so the page
             loads quickly.
           </p>
         </Section>
@@ -78,7 +79,8 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              It&apos;s read from Google when you open the dashboard and held only in the
+              It&apos;s read from Google when you open the dashboard (or its wallpaper link is
+              loaded) and held only in the
               short-lived cache, never saved to a database. Training days, muscle recovery,
               training balance and progress are worked out from it each time.
             </li>
@@ -90,6 +92,13 @@ export default function PrivacyPage() {
             <li>
               Anyone you share a workout dashboard with sees everything on it, including body
               weight if that column is mapped.
+            </li>
+            <li>
+              If you turn on the wallpaper link, anyone who has that link can see an image of the
+              days you trained this week and in the last 30 days, your muscle recovery and your latest session (its
+              exercises, sets, reps and loads), without signing in. It never shows notes or body
+              weight. It&apos;s off until you create it, and resetting it or turning it off stops
+              the old link working.
             </li>
           </ul>
         </Section>

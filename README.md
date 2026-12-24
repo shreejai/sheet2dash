@@ -95,6 +95,9 @@ as new rows go in.
 - **Key numbers, training volume** (sets or sessions by week or month), **sets by muscle,
   exercise progress** (first and latest load) and **recent sessions**, all for the chosen date
   range.
+- **iPhone wallpaper:** an optional secret link to a PNG with this week's and the last 30 days' training, the
+  recovery body map and the last session, for an iPhone Shortcut to set as the wallpaper. No
+  sign-in needed to load it; the owner can reset it or turn it off.
 
 ### Everywhere
 
@@ -202,6 +205,7 @@ src/
       new/                   connect another sheet
       fitness-widgets.tsx    workout widgets
       body-map.tsx           the recovery body map
+    w/[token]/wallpaper.png/ the public wallpaper image
     demo/                    public demo (sample data, no sign-in)
     api/chat/route.ts        streaming chat endpoint with tools and a daily cap
     privacy/                 privacy policy

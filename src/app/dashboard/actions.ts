@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { and, eq } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
@@ -264,5 +265,29 @@ export async function removeViewer(sheetId: string, email: string) {
         eq(dashboardViewers.email, String(email).toLowerCase()),
       ),
     );
+  refresh();
+}
+
+// ---------------------------------------------------------------------------
+// Wallpaper: a public image of a workout sheet, behind a secret link
+
+/** Turns the link on, or replaces it (the old link stops working at once). */
+export async function createWallpaperLink(sheetId: string) {
+  const access = await getOwnedSheet(sheetId);
+  if (access?.connection.kind !== "fitness") throw new Error("Not allowed");
+  await getDb()
+    .update(sheetConnections)
+    .set({ wallpaperToken: randomBytes(24).toString("base64url") })
+    .where(eq(sheetConnections.id, access.connection.id));
+  refresh();
+}
+
+export async function removeWallpaperLink(sheetId: string) {
+  const access = await getOwnedSheet(sheetId);
+  if (!access) throw new Error("Not allowed");
+  await getDb()
+    .update(sheetConnections)
+    .set({ wallpaperToken: null })
+    .where(eq(sheetConnections.id, access.connection.id));
   refresh();
 }
