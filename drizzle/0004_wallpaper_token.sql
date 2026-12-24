@@ -1,0 +1,2 @@
+ALTER TABLE "sheet_connections" ADD COLUMN "wallpaper_token" text;--> statement-breakpoint
+ALTER TABLE "sheet_connections" ADD CONSTRAINT "sheet_connections_wallpaper_token_unique" UNIQUE("wallpaper_token");

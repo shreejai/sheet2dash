@@ -26,6 +26,8 @@ export const sheetConnections = pgTable(
     kind: text("kind").$type<SheetKind>().notNull().default("orders"),
     /** Confirmed column roles for its kind, e.g. { dueDate: "due date", amount: "charged" }. Null until confirmed. */
     columnMapping: jsonb("column_mapping").$type<SheetMapping>(),
+    /** Secret in the public wallpaper image's URL. Null = no public link. */
+    wallpaperToken: text("wallpaper_token").unique(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

@@ -29,6 +29,13 @@
       "when": 1794965002581,
       "tag": "0003_multi_sheet",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798080716147,
+      "tag": "0004_wallpaper_token",
+      "breakpoints": true
     }
   ]
 }
